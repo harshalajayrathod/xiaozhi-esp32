@@ -6,54 +6,35 @@
 #define AUDIO_INPUT_SAMPLE_RATE  16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
 
-// 如果使用 Duplex I2S 模式，请注释下面一行
+// Duplex mode (INMP441 + MAX98357A on separate I2S pins)
 #define AUDIO_I2S_METHOD_SIMPLEX
 
-#ifdef AUDIO_I2S_METHOD_SIMPLEX
-
-#define AUDIO_I2S_MIC_GPIO_WS   GPIO_NUM_4
-#define AUDIO_I2S_MIC_GPIO_SCK  GPIO_NUM_5
+#define AUDIO_I2S_MIC_GPIO_WS   GPIO_NUM_5
+#define AUDIO_I2S_MIC_GPIO_SCK  GPIO_NUM_4
 #define AUDIO_I2S_MIC_GPIO_DIN  GPIO_NUM_6
+
 #define AUDIO_I2S_SPK_GPIO_DOUT GPIO_NUM_7
 #define AUDIO_I2S_SPK_GPIO_BCLK GPIO_NUM_15
 #define AUDIO_I2S_SPK_GPIO_LRCK GPIO_NUM_16
 
-#else
-
-#define AUDIO_I2S_GPIO_WS GPIO_NUM_4
-#define AUDIO_I2S_GPIO_BCLK GPIO_NUM_5
-#define AUDIO_I2S_GPIO_DIN  GPIO_NUM_6
-#define AUDIO_I2S_GPIO_DOUT GPIO_NUM_7
-
-#endif
-
-
+// Built-in DevKit buttons & LED
 #define BUILTIN_LED_GPIO        GPIO_NUM_48
 #define BOOT_BUTTON_GPIO        GPIO_NUM_0
-#define TOUCH_BUTTON_GPIO       GPIO_NUM_47
-#define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_40
-#define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_39
+#define TOUCH_BUTTON_GPIO       GPIO_NUM_NC
+#define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_NC
+#define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_NC
 
-#define DISPLAY_SDA_PIN GPIO_NUM_41
-#define DISPLAY_SCL_PIN GPIO_NUM_42
+// 1.3-inch SH1106 I2C OLED on GPIO 8 & 9
+#define DISPLAY_SDA_PIN GPIO_NUM_8
+#define DISPLAY_SCL_PIN GPIO_NUM_9
 #define DISPLAY_WIDTH   128
-
-#if CONFIG_OLED_SSD1306_128X32
-#define DISPLAY_HEIGHT  32
-#elif CONFIG_OLED_SSD1306_128X64
 #define DISPLAY_HEIGHT  64
-#elif CONFIG_OLED_SH1106_128X64
-#define DISPLAY_HEIGHT  64
-#define SH1106
-#else
-#error "OLED display type is not selected"
-#endif
-
 #define DISPLAY_MIRROR_X true
 #define DISPLAY_MIRROR_Y true
+#define DISPLAY_SWAP_XY  false
 
-
-// A MCP Test: Control a lamp
-#define LAMP_GPIO GPIO_NUM_18
+// SH1106 uses a 132x64 internal RAM buffer -> 2-pixel horizontal offset centers the 128x64 screen
+#define DISPLAY_OFFSET_X  2
+#define DISPLAY_OFFSET_Y  0
 
 #endif // _BOARD_CONFIG_H_
